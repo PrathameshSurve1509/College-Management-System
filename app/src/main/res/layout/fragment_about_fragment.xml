@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".fragments.about_fragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:layout_margin="10dp"
+                android:src="@drawable/watu" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/cambria"
+                android:justificationMode="inter_word"
+                android:padding="5dp"
+                android:text="Watumull Institute of Engineering and Technology, a premier technical Institute was established in 1981 by the Hyderabad (Sind) National Collegiate Board, one of the oldest educational trusts of Mumbai offering quality education in various fields, ranging from arts, commerce, science, education, pharmacy, engineering, law, etc.
+
+It began as an institute that offered Post Graduate three-year integrated engineering diploma. However, in 2002, considering the increasing demand for engineering courses it started a four-year Bachelor of Engineering (B.E) course . The institute is affiliated to the University of Mumbai and approved by the All India Council for Technical Education (AICTE).
+
+The institute, which was earlier operational at Worli Sea Face was shifted to the sprawling campus at Ulhasnagar, hardly 50 meters from Ulhasnagar Railway Station (West) in September 2017. Watumull Institute is the only engineering college in Ulhasnagar."
+                android:textSize="18dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/cambria"
+                android:justificationMode="inter_word"
+                android:padding="5dp"
+                android:text="Since its establishment, the institute has produced excellent technocrats who have built Watumull Institute’s reputation in top notch industries in India and abroad. The Institute, which has created many rankers and crafted many careers, now caters to engineering aspirants from Thane to Karjat.The challenge today is to keep abreast with the emerging trends in the field of technology. However, with the help of experienced faculty, sophisticated laboratories equipped with latest and necessary instruments and a library up-to-date with books, technical magazines and science journals, it no more remains a challenge for our institute."
+                android:textSize="18dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:fontFamily="@font/cambria"
+                android:text="Courses"
+                android:textColor="@color/black"
+                android:textAlignment="center"
+                android:textSize="28dp"
+                android:textStyle="bold|italic" />
+            <View
+                android:layout_width="250dp"
+                android:layout_height="1dp"
+                android:layout_gravity="center"
+                android:background="@color/black"
+                />
+
+            <androidx.viewpager.widget.ViewPager
+                android:id="@+id/slideshow"
+                android:layout_width="wrap_content"
+                android:layout_height="200dp"
+                android:layout_margin="10dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:fontFamily="@font/cambria"
+                android:text="Contact Details"
+                android:textAlignment="center"
+                android:textSize="28dp"
+                android:textStyle="bold|italic" />
+            <View
+                android:layout_width="250dp"
+                android:layout_height="1dp"
+                android:layout_gravity="center"
+                android:background="@color/black"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:padding="4dp"
+                android:fontFamily="@font/cambria"
+                android:textColor="@color/black"
+                android:textAlignment="center"
+                android:verticalSpacing="10dp"
+                android:text=" College Name : "
+                android:textSize="16dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:padding="4dp"
+                android:fontFamily="@font/cambria"
+                android:textAlignment="center"
+                android:justificationMode="inter_word"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="watumull institute of electronic engineering and computer technology"
+                android:textSize="20dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="20dp"
+                android:padding="4dp"
+                android:justificationMode="inter_word"
+                android:textColor="@color/black"
+                android:textAlignment="center"
+                android:verticalSpacing="10dp"
+                android:text="Place : "
+                android:textSize="16dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:padding="4dp"
+                android:textAlignment="center"
+                android:justificationMode="inter_word"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="Ulhasnagar , Mumbai"
+                android:textSize="20dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:padding="4dp"
+                android:layout_marginTop="20dp"
+                android:textAlignment="center"
+                android:justificationMode="inter_word"
+                android:textColor="@color/black"
+                android:verticalSpacing="10dp"
+                android:text="Phone no : "
+                android:textSize="16dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:padding="4dp"
+                android:textAlignment="center"
+                android:justificationMode="inter_word"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="	02512567670 \n 02512702320 (Admission)"
+                android:textSize="20dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:padding="4dp"
+                android:layout_marginTop="20dp"
+                android:textAlignment="center"
+                android:justificationMode="inter_word"
+                android:textColor="@color/black"
+                android:verticalSpacing="10dp"
+                android:text="Contact via Email : "
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:padding="10dp"
+                android:textAlignment="center"
+                android:justificationMode="inter_word"
+                android:textColor="@color/black"
+                android:text="principal@watumull.edu"
+                android:textSize="18dp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+
+    </ScrollView>
+
+</RelativeLayout>

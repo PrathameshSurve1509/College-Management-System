@@ -1,0 +1,120 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/developers_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Meet the Developers"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:padding="16dp" />
+
+        <!-- Developer 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/developer1_image"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/dev1"
+                android:contentDescription="Developer 1"
+                android:layout_marginEnd="16dp" />
+
+            <TextView
+                android:id="@+id/developer1_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Prathamesh Surve"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <!-- Developer 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/developer2_image"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/std"
+                android:contentDescription="Developer 2"
+                android:layout_marginEnd="16dp" />
+
+            <TextView
+                android:id="@+id/developer2_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sahil Shivekar"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <!-- Developer 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/developer3_image"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/std"
+                android:contentDescription="Developer 3"
+                android:layout_marginEnd="16dp" />
+
+            <TextView
+                android:id="@+id/developer3_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aditya Sharma"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <!-- Developer 4 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/developer4_image"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/std"
+                android:contentDescription="Developer 4"
+                android:layout_marginEnd="16dp" />
+
+            <TextView
+                android:id="@+id/developer4_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Jaiprakash Yadav"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

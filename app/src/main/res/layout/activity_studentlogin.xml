@@ -1,0 +1,89 @@
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@color/lightGray"
+    tools:context=".hamburger.adminlogin">
+
+    <LinearLayout
+    android:id="@+id/LoginLayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@drawable/rounded_background"
+        android:padding="24dp">
+
+    <!-- Student Logo Image -->
+    <ImageView
+    android:layout_width="150dp"
+    android:layout_height="150dp"
+    android:src="@drawable/graduate"
+    android:scaleType="fitCenter"
+    android:layout_marginBottom="16dp" />
+
+        <!-- Login Heading -->
+    <TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Login Here"
+    android:textSize="24sp"
+    android:textStyle="bold"
+    android:textColor="@color/black"
+    android:layout_marginBottom="24dp" />
+
+        <!-- Username Input -->
+    <com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/stdname"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Username"
+    app:boxBackgroundMode="outline"
+    app:boxStrokeColor="@color/primary"
+    app:boxCornerRadiusTopStart="8dp"
+    app:boxCornerRadiusTopEnd="8dp">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:padding="12dp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Password Input -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/stdpwd"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:hint="Password"
+    app:boxBackgroundMode="outline"
+    app:boxStrokeColor="@color/primary"
+    app:passwordToggleEnabled="true">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword"
+        android:padding="12dp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Login Button -->
+    <Button
+    android:id="@+id/loginstd"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Login"
+    android:backgroundTint="@color/primary"
+    android:textColor="@color/white"
+    android:layout_marginTop="24dp"
+    android:padding="14dp"
+    android:textSize="18sp"
+    android:elevation="4dp" />
+    </LinearLayout>
+</RelativeLayout>

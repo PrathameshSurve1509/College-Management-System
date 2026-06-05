@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path
+        name="shared_apk"
+        path="Download/" />  <!-- Make sure to replace with the actual path -->
+</paths>

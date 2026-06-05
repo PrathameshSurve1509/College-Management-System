@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="shareappid" type="id" />
+    <item name="developersid" type="id" />
+    <item name="datePicker" type="id" />
+</resources>

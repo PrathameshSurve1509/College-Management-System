@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "556315167221",
+    "project_id": "college-b959f",
+    "storage_bucket": "college-b959f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:556315167221:android:56a276854c05b6421078bc",
+        "android_client_info": {
+          "package_name": "com.example.vesp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARS-_5fdHpWQ437grm05eqO_PjelT_lng"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
