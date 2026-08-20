@@ -73,7 +73,7 @@ Teachers can add important college notices that can be accessed by students.
 
 ### 📅 Timetable
 
-Students can view their timetable based on academic details such as:
+Students can view their timetable according to their academic details:
 
 - Semester
 - Division
@@ -94,15 +94,15 @@ The application provides separate login options for different users.
 ```text
                     College Management System
                               │
-                 ┌────────────┼────────────┐
-                 │            │            │
-              Student      Teacher      Admin
-                 │            │            │
-              Login         Login        Login
-                 │            │            │
-             Dashboard     Dashboard    Dashboard
-                 │            │            │
-              View Data    Manage Data   Admin Functions
+             ┌────────────────┼────────────────┐
+             │                │                │
+          Student           Teacher           Admin
+             │                │                │
+           Login            Login             Login
+             │                │                │
+         Dashboard        Dashboard         Dashboard
+             │                │                │
+        View Data        Manage Data      Admin Functions
 ```
 
 ---
@@ -140,12 +140,12 @@ Firebase Realtime Database
 
 ## 🛠️ Technologies Used
 
-### Programming Languages
+### 💻 Programming Languages
 
 - **Java**
 - **XML**
 
-### Development Tools
+### 🔧 Development Tools
 
 - **Android Studio**
 - **Android SDK**
@@ -153,14 +153,14 @@ Firebase Realtime Database
 - **Git**
 - **GitHub**
 
-### Backend
+### 🔥 Backend
 
 - **Firebase Realtime Database**
 - **Firebase Authentication**
 - **Firebase Storage**
 - **Firebase Cloud Messaging**
 
-### Android & UI
+### 📱 Android & UI
 
 - **AndroidX**
 - **Material Components**
@@ -172,7 +172,7 @@ Firebase Realtime Database
 - **Adapters**
 - **Model Classes**
 
-### Libraries & Services
+### 🎨 Libraries & Services
 
 - **Lottie**
 - **Glide**
@@ -236,11 +236,17 @@ College-Management-System/
 
 # 📸 Application Screenshots
 
+The following screenshots demonstrate the major screens and functionality of the application.
+
+---
+
 ## 🏠 Home Screen
 
 The home screen provides access to the main college information and application navigation.
 
-![Home Screen](screenshots/home.jpeg)
+<p align="center">
+  <img src="screenshots/home.jpeg" alt="Home Screen" width="300">
+</p>
 
 ---
 
@@ -248,7 +254,9 @@ The home screen provides access to the main college information and application 
 
 The navigation drawer provides access to different sections of the application, including role-based login options and other college-related functionality.
 
-![Navigation Drawer](screenshots/navigation_drawer.jpeg)
+<p align="center">
+  <img src="screenshots/navigation_drawer.jpeg" alt="Navigation Drawer" width="300">
+</p>
 
 ---
 
@@ -256,7 +264,9 @@ The navigation drawer provides access to different sections of the application, 
 
 The Student Dashboard provides students with access to academic information and student-related functionality.
 
-![Student Dashboard](screenshots/student_dashboard.jpeg)
+<p align="center">
+  <img src="screenshots/student_dashboard.jpeg" alt="Student Dashboard" width="300">
+</p>
 
 ---
 
@@ -264,7 +274,9 @@ The Student Dashboard provides students with access to academic information and 
 
 The Teacher Dashboard provides functionality for managing students, attendance, notes, and notices.
 
-![Teacher Dashboard](screenshots/teacher_dashboard.jpeg)
+<p align="center">
+  <img src="screenshots/teacher_dashboard.jpeg" alt="Teacher Dashboard" width="300">
+</p>
 
 ---
 
@@ -272,7 +284,9 @@ The Teacher Dashboard provides functionality for managing students, attendance, 
 
 Teachers can select the date and mark students as **Present** or **Absent** for the selected subject.
 
-![Attendance Management](screenshots/attendance.jpeg)
+<p align="center">
+  <img src="screenshots/attendance.jpeg" alt="Attendance Management" width="300">
+</p>
 
 ---
 
@@ -280,7 +294,9 @@ Teachers can select the date and mark students as **Present** or **Absent** for 
 
 Students can view their timetable according to their semester, division, and day.
 
-![Timetable](screenshots/timetable.jpeg)
+<p align="center">
+  <img src="screenshots/timetable.jpeg" alt="Timetable" width="300">
+</p>
 
 ---
 
@@ -288,7 +304,9 @@ Students can view their timetable according to their semester, division, and day
 
 The Admin Dashboard provides administrative functionality such as adding teachers and administrators.
 
-![Admin Dashboard](screenshots/admin_dashboard.jpeg)
+<p align="center">
+  <img src="screenshots/admin_dashboard.jpeg" alt="Admin Dashboard" width="300">
+</p>
 
 ---
 
@@ -301,24 +319,24 @@ The Admin Dashboard provides administrative functionality such as adding teacher
                          Main Screen
                               │
                               ▼
-                     Navigation / Login
+                      Navigation / Login
                               │
-              ┌───────────────┼───────────────┐
-              │               │               │
-              ▼               ▼               ▼
-          Student          Teacher           Admin
-            Login            Login            Login
-              │               │               │
-              ▼               ▼               ▼
-          Student          Teacher           Admin
-         Dashboard         Dashboard        Dashboard
-              │               │               │
-       ┌──────┼──────┐   ┌────┼─────┐    ┌────┼────┐
-       │      │      │   │    │     │    │    │    │
-       ▼      ▼      ▼   ▼    ▼     ▼    ▼    ▼    ▼
-   Attendance Notes  PYQ  Student Attendance Notes  Teacher Admin
-       │       │      │     │      │      │      │     │
-       └───────┴──────┴─────┴──────┴──────┴──────┴─────┘
+             ┌────────────────┼────────────────┐
+             │                │                │
+             ▼                ▼                ▼
+          Student           Teacher           Admin
+           Login             Login             Login
+             │                │                │
+             ▼                ▼                ▼
+          Student           Teacher           Admin
+         Dashboard         Dashboard         Dashboard
+             │                │                │
+       ┌─────┼─────┐     ┌────┼─────┐     ┌────┼────┐
+       │     │     │     │    │     │     │    │    │
+       ▼     ▼     ▼     ▼    ▼     ▼     ▼    ▼    ▼
+   Attendance Notes  PYQ  Student Attendance Notes Teacher Admin
+       │      │      │      │      │      │      │     │
+       └──────┴──────┴──────┴──────┴──────┴──────┴─────┘
                               │
                               ▼
                      Firebase Realtime DB
@@ -342,35 +360,33 @@ Before running the project, make sure the following are installed:
 
 ## 🚀 How to Run
 
-### 1. Clone the Repository
-
-Clone this repository using Git:
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/PrathameshSurve1509/College-Management-System.git
 ```
 
-### 2. Open the Project
+### 2️⃣ Open the Project
 
 Open the cloned project in **Android Studio**.
 
-### 3. Gradle Sync
+### 3️⃣ Gradle Sync
 
 Allow Android Studio to download the required dependencies and complete the Gradle synchronization.
 
-### 4. Firebase Configuration
+### 4️⃣ Firebase Configuration
 
 Connect the application to the required Firebase project and configure the necessary Firebase services.
 
-### 5. Configure API Keys
+### 5️⃣ Configure API Keys
 
 If Google Maps functionality is used, configure the required Google Maps API key.
 
-### 6. Connect Android Device
+### 6️⃣ Connect Android Device
 
 Connect a physical Android device or start an Android Emulator.
 
-### 7. Run the Application
+### 7️⃣ Run the Application
 
 Build and run the application from Android Studio.
 
@@ -463,15 +479,15 @@ This project provided practical experience in:
 
 | Category | Details |
 |---|---|
-| Platform | Android |
-| Language | Java |
-| UI | XML |
-| Backend | Firebase |
-| Database | Firebase Realtime Database |
-| Authentication | Firebase / Role-based Login |
-| Development IDE | Android Studio |
-| Version Control | Git & GitHub |
-| User Roles | Student, Teacher, Administrator |
+| 📱 Platform | Android |
+| 💻 Language | Java |
+| 🎨 UI | XML |
+| 🔥 Backend | Firebase |
+| 🗄️ Database | Firebase Realtime Database |
+| 🔐 Authentication | Firebase / Role-based Login |
+| 🛠️ Development IDE | Android Studio |
+| 🌐 Version Control | Git & GitHub |
+| 👥 User Roles | Student, Teacher, Administrator |
 
 ---
 
@@ -482,6 +498,8 @@ This project provided practical experience in:
 Computer Engineering Student
 
 Interested in Android Development, Java, Firebase, and Software Development.
+
+🔗 **GitHub:** [PrathameshSurve1509](https://github.com/PrathameshSurve1509)
 
 ---
 
