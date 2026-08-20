@@ -3,7 +3,6 @@ package com.example.vesp.hamburger;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -22,10 +21,13 @@ import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 
 public class adminlogin extends AppCompatActivity {
+
     TextInputLayout username_var, pass_var;
     Button LoginBtn;
+
     FirebaseDatabase firebaseDatabase;
     DatabaseReference databaseReference;
+
     public static String PREFS_NAME = "myPrefFiles";
 
     @Override
@@ -36,111 +38,196 @@ public class adminlogin extends AppCompatActivity {
         username_var = findViewById(R.id.UsernameField);
         pass_var = findViewById(R.id.PasswordField);
         LoginBtn = findViewById(R.id.loginBtn);
-        getSupportActionBar().hide();
 
-        // Initialize Firebase Database reference
+        // Hide ActionBar safely
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
+        // Initialize Firebase
         firebaseDatabase = FirebaseDatabase.getInstance();
         databaseReference = firebaseDatabase.getReference("admin");
 
-        // Check and add default admin credentials if they do not exist
+        // Make sure default admin exists
         addDefaultCredentials();
 
-        LoginBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String username_ = username_var.getEditText().getText().toString();
-                String password_ = pass_var.getEditText().getText().toString();
+        // Login button
+        LoginBtn.setOnClickListener(view -> {
 
-                if (!username_.isEmpty()) {
-                    username_var.setError(null);
-                    username_var.setErrorEnabled(false);
+            String username = username_var.getEditText().getText().toString().trim();
+            String password = pass_var.getEditText().getText().toString().trim();
 
-                    if (!password_.isEmpty()) {
-                        pass_var.setError(null);
-                        pass_var.setErrorEnabled(false);
-
-                        final String username_data = username_var.getEditText().getText().toString();
-                        final String pass_data = pass_var.getEditText().getText().toString();
-
-                        Query check_username = databaseReference.orderByChild("username").equalTo(username_data);
-
-                        check_username.addListenerForSingleValueEvent(new ValueEventListener() {
-                            @Override
-                            public void onDataChange(@NonNull DataSnapshot snapshot) {
-
-                                if (snapshot.exists()) {
-                                    username_var.setError(null);
-                                    username_var.setErrorEnabled(false);
-                                    String pass_check = snapshot.child(username_data).child("password").getValue(String.class);
-
-                                    if (pass_check.equals(pass_data)) {
-                                        pass_var.setError(null);
-                                        pass_var.setErrorEnabled(false);
-                                        Toast.makeText(getApplicationContext(), "Login Successfully !", Toast.LENGTH_SHORT).show();
-
-                                        SharedPreferences sharedPreferences = getSharedPreferences(adminlogin.PREFS_NAME, MODE_PRIVATE);
-                                        SharedPreferences.Editor editor = sharedPreferences.edit();
-                                        editor.putBoolean("hasLoggedInadmin", true);
-                                        editor.commit();
-
-                                        startActivity(new Intent(adminlogin.this, d1.class));
-                                        finish();
-
-                                    } else {
-                                        pass_var.setError("Password could not match !");
-                                    }
-
-                                } else {
-                                    username_var.setError("Username does not found !");
-                                }
-
-                            }
-
-                            @Override
-                            public void onCancelled(@NonNull DatabaseError error) {
-
-                            }
-                        });
-
-                    } else {
-                        pass_var.setError("Please enter password");
-                    }
-
-                } else {
-                    username_var.setError("Please enter username");
-                }
+            // Validate username
+            if (username.isEmpty()) {
+                username_var.setError("Please enter username");
+                return;
+            } else {
+                username_var.setError(null);
             }
+
+            // Validate password
+            if (password.isEmpty()) {
+                pass_var.setError("Please enter password");
+                return;
+            } else {
+                pass_var.setError(null);
+            }
+
+            // Check Firebase
+            checkAdminLogin(username, password);
         });
     }
 
-    private void addDefaultCredentials() {
-        final String defaultUsername = "admin";
-        final String defaultPassword = "password123";
+    private void checkAdminLogin(String username, String password) {
 
-        Query checkDefaultCredentials = databaseReference.orderByChild("username").equalTo(defaultUsername);
+        Query query = databaseReference
+                .orderByChild("username")
+                .equalTo(username);
 
-        checkDefaultCredentials.addListenerForSingleValueEvent(new ValueEventListener() {
+        query.addListenerForSingleValueEvent(new ValueEventListener() {
+
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+
                 if (!snapshot.exists()) {
-                    // Default credentials do not exist, so add them
-                    DatabaseReference newUserRef = databaseReference.child(defaultUsername);
-                    newUserRef.child("username").setValue(defaultUsername);
-                    newUserRef.child("password").setValue(defaultPassword);
+
+                    username_var.setError("Username does not exist");
+
+                    Toast.makeText(
+                            adminlogin.this,
+                            "Username not found in Firebase",
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                    return;
+                }
+
+                boolean loginSuccessful = false;
+
+                // Loop through matching admin records
+                for (DataSnapshot adminSnapshot : snapshot.getChildren()) {
+
+                    String firebaseUsername =
+                            adminSnapshot.child("username").getValue(String.class);
+
+                    String firebasePassword =
+                            adminSnapshot.child("password").getValue(String.class);
+
+                    if (firebaseUsername != null
+                            && firebasePassword != null
+                            && firebaseUsername.equals(username)
+                            && firebasePassword.equals(password)) {
+
+                        loginSuccessful = true;
+                        break;
+                    }
+                }
+
+                if (loginSuccessful) {
+
+                    username_var.setError(null);
+                    pass_var.setError(null);
+
+                    Toast.makeText(
+                            adminlogin.this,
+                            "Login Successfully!",
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    // Save login status
+                    SharedPreferences sharedPreferences =
+                            getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+
+                    SharedPreferences.Editor editor =
+                            sharedPreferences.edit();
+
+                    editor.putBoolean("hasLoggedInadmin", true);
+                    editor.apply();
+
+                    // Open Admin Dashboard
+                    Intent intent =
+                            new Intent(adminlogin.this, d1.class);
+
+                    startActivity(intent);
+                    finish();
+
+                } else {
+
+                    pass_var.setError("Password could not match!");
+
+                    Toast.makeText(
+                            adminlogin.this,
+                            "Incorrect password",
+                            Toast.LENGTH_LONG
+                    ).show();
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
 
+                Toast.makeText(
+                        adminlogin.this,
+                        "Firebase Error: " + error.getMessage(),
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+        });
+    }
+
+    private void addDefaultCredentials() {
+
+        final String defaultUsername = "admin";
+        final String defaultPassword = "password123";
+
+        Query query = databaseReference
+                .orderByChild("username")
+                .equalTo(defaultUsername);
+
+        query.addListenerForSingleValueEvent(new ValueEventListener() {
+
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                if (!snapshot.exists()) {
+
+                    DatabaseReference newUser =
+                            databaseReference.child(defaultUsername);
+
+                    newUser.child("username")
+                            .setValue(defaultUsername);
+
+                    newUser.child("password")
+                            .setValue(defaultPassword);
+
+                    Toast.makeText(
+                            adminlogin.this,
+                            "Default admin account created",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+                Toast.makeText(
+                        adminlogin.this,
+                        "Firebase Error: " + error.getMessage(),
+                        Toast.LENGTH_LONG
+                ).show();
             }
         });
     }
 
     @Override
     public void onBackPressed() {
-        Intent i = new Intent(adminlogin.this, MainActivity.class);
-        startActivity(i);
+
+        Intent intent =
+                new Intent(adminlogin.this, MainActivity.class);
+
+        startActivity(intent);
+
         super.onBackPressed();
     }
 }
